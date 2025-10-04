@@ -1,0 +1,14 @@
+---
+- name: Install and configure hosts
+  connection: local
+  hosts: localhost
+  become: true
+  tasks:
+    - name: Configure hostname
+      ansible.builtin.file:
+        state: touch
+        path: /tmp/test
+        mode: "0644"
+        owner: root
+        group: root
+
